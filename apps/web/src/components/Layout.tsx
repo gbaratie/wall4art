@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
+import { ServerWakeNotice } from '@/components/ServerWakeNotice';
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
@@ -135,6 +136,7 @@ export function Layout() {
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
         <Outlet />
+        <ServerWakeNotice />
       </main>
     </div>
   );
