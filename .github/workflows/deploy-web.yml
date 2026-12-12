@@ -16,7 +16,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Lint et builds (API comprise) bloquent la publication.
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @wall4art/shared build
+      - run: pnpm --filter @wall4art/api db:generate
+      - run: pnpm lint
+      - run: pnpm --filter @wall4art/api build
+
   build:
+    needs: checks
     runs-on: ubuntu-latest
     environment: github-pages
     steps:

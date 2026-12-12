@@ -24,6 +24,6 @@ Standard commands live in the root `package.json` and `README.md` (`pnpm dev`, `
 
 ### Running / testing
 - `pnpm dev` runs shared (tsc watch) + API + web in parallel. Demo accounts (after `pnpm db:seed`): `marie@wall4art.local`, `lea@wall4art.local`, `maire@wall4art.local`, `tom@wall4art.local`, all password `password123`.
+- `pnpm lint` must pass: the Pages deploy workflow runs lint + builds (API included) before publishing.
 - Known pre-existing issues (not environment problems, do not "fix" as part of setup):
-  - `pnpm lint` fails on one real error: `MayorValidationStatus` unused in `packages/shared/src/schemas.ts`.
   - Email/password **sign-up** via Better Auth returns `FAILED_TO_CREATE_USER`: the `user.additionalFields.roles` (`string[]`) in `apps/api/src/lib/auth.ts` collides with the `roles` relation in the Prisma schema. **Sign-in** with seeded accounts works fine, so use those for testing.
