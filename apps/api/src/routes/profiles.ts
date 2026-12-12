@@ -80,7 +80,7 @@ export async function profileRoutes(app: FastifyInstance) {
     return formatUser(user);
   });
 
-  app.patch('/api/v1/me', async (request, reply) => {
+  app.patch('/api/v1/me', async (request) => {
     const sessionUser = requireAuth(await getSessionUser(request));
     const body = updateProfileSchema.parse(request.body);
 

@@ -73,20 +73,6 @@ export function ProposalForm({
     }
   };
 
-  const buildPayload = (values: ProposalFormValues) => {
-    const { sketchUrl, fundingAmount, fundingDescription, ...rest } = values;
-    return {
-      ...rest,
-      ...(sketchUrl ? { sketchUrl } : {}),
-      ...(rest.fundingRequested
-        ? {
-            fundingAmount: fundingAmount || undefined,
-            fundingDescription: fundingDescription || undefined,
-          }
-        : { fundingRequested: false }),
-    };
-  };
-
   return (
     <form
       onSubmit={(e) => {
@@ -131,9 +117,7 @@ export function ProposalForm({
         <Input
           type="number"
           value={form.estimatedDurationDays}
-          onChange={(e) =>
-            setForm({ ...form, estimatedDurationDays: Number(e.target.value) })
-          }
+          onChange={(e) => setForm({ ...form, estimatedDurationDays: Number(e.target.value) })}
           required
         />
       </div>
@@ -167,9 +151,7 @@ export function ProposalForm({
       <div>
         <Label>Croquis (optionnel)</Label>
         <Input type="file" accept="image/*" onChange={handleSketch} />
-        {form.sketchUrl && (
-          <p className="mt-1 text-xs text-green-600">Croquis téléversé</p>
-        )}
+        {form.sketchUrl && <p className="mt-1 text-xs text-green-600">Croquis téléversé</p>}
       </div>
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
@@ -186,12 +168,7 @@ export function ProposalForm({
             Enregistrer le brouillon
           </Button>
         )}
-        <Button
-          variant="secondary"
-          type="button"
-          onClick={onCancel}
-          className="w-full sm:w-auto"
-        >
+        <Button variant="secondary" type="button" onClick={onCancel} className="w-full sm:w-auto">
           Annuler
         </Button>
       </div>

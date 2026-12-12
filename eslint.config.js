@@ -7,4 +7,13 @@ export default tseslint.config(
   {
     ignores: ['**/dist/**', '**/build/**', '**/node_modules/**'],
   },
+  {
+    rules: {
+      // Préfixe _ = variable volontairement ignorée (ex. retirer une clé par déstructuration).
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
+    },
+  },
 );

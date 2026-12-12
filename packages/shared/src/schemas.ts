@@ -1,11 +1,5 @@
 import { z } from 'zod';
-import {
-  LocationKind,
-  LocationStatus,
-  MayorValidationStatus,
-  ProposalStatus,
-  UserRole,
-} from './enums.js';
+import { LocationKind, LocationStatus, ProposalStatus, UserRole } from './enums.js';
 
 export const portfolioLinksSchema = z.object({
   instagram: z.string().url().optional(),
@@ -18,9 +12,7 @@ export const registerSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8),
   name: z.string().min(2).max(100),
-  roles: z
-    .array(z.enum([UserRole.PARTICULIER, UserRole.MAIRE, UserRole.ARTISTE]))
-    .min(1),
+  roles: z.array(z.enum([UserRole.PARTICULIER, UserRole.MAIRE, UserRole.ARTISTE])).min(1),
 });
 
 export const updateProfileSchema = z.object({
