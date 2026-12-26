@@ -10,25 +10,25 @@
     "lint": "eslint src"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.80.6",
+    "@tanstack/react-query": "^5.108.9",
     "@wall4art/shared": "workspace:*",
-    "better-auth": "^1.2.8",
+    "better-auth": "^1.7.31",
     "clsx": "^2.1.1",
     "leaflet": "^1.9.4",
-    "lucide-react": "^0.513.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-leaflet": "^4.2.1",
-    "react-router-dom": "^7.6.2"
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.8",
     "@types/leaflet": "^1.9.18",
-    "@types/react": "^18.3.23",
-    "@types/react-dom": "^18.3.7",
-    "@vitejs/plugin-react": "^4.5.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "tailwindcss": "^4.1.8",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.5"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
   }
 }
